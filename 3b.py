@@ -4,9 +4,6 @@ def tuple_subtract(tuple1: tuple, tuple2:tuple) -> tuple:
 def tuple_add(tuple1: tuple, tuple2:tuple) -> tuple:
     return (tuple1[0] + tuple2[0], tuple1[1] + tuple2[1])
 
-def in_bounds(bounds:tuple, point:tuple) -> tuple:
-    return ((point[0] >= 0 and point[0]<=bounds[0]) and (point[1]>= 0 and point[1]<= bounds[1]))
-
 raw_data = ""
 trees = []
 trees_by_y = {}
@@ -23,20 +20,9 @@ for y in range(len(raw_data)):
 
             trees.append((y,x))
 
-            try:
-                trees_by_x[x].append(y)
-            except:
-                trees_by_x[x] = [y]
-
-            try:
-                trees_by_y[y].append(x)
-            except:
-                trees_by_y[y] = [x]
+trees_set = set(trees)
 
 squares = 0
-bounds = (len(raw_data), len(raw_data[0]))
-
-print(len(trees))
 
 #Loop to find the squares
 for t1_idx in range(len(trees)-1):
@@ -49,7 +35,7 @@ for t1_idx in range(len(trees)-1):
 
         t3 = tuple_subtract(t1, line_perp)
         t4 = tuple_subtract(t2, line_perp)
-        if in_bounds(bounds, t3) and in_bounds(bounds, t4) and t3 in trees and t4 in trees:
+        if t3 in trees_set and t4 in trees_set:
             squares += 1
 
 print(squares/2)
