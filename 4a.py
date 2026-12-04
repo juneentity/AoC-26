@@ -33,6 +33,5 @@ for barcode in raw_data:
             if not too_small_flag:
                 current_instructions = i
                 break
-    print(current_instructions)
     instructions += current_instructions
 print(instructions)
